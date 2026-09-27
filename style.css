@@ -3,7 +3,8 @@
    Aesthetic: Sacred / Editorial / Refined
    ============================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap');
+/* Fonts are loaded via <link> in each page's <head> for performance.
+   Families: Cinzel (display) · EB Garamond (body) · Cormorant Garamond (italic) */
 
 /* ── Reset & Base ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -15,6 +16,7 @@
   --ink-soft:    #3d3628;
   --ink-muted:   #7a6e5f;
   --gold:        #b8963e;
+  --gold-deep:   #856826;
   --gold-light:  #d4b06a;
   --gold-pale:   #ede0c4;
   --rule:        #c8b896;
@@ -81,6 +83,23 @@ input:focus-visible,
   }
 }
 
+/* ── One-time scroll reveals (used by reveal.js; the hidden state only
+      exists once JS has marked <html class="js">, so content is always
+      visible without scripting) ── */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; }
+}
+
 /* ── Typography ── */
 h1, h2, h3 {
   font-family: var(--font-display);
@@ -99,26 +118,36 @@ p { color: var(--ink-soft); max-width: 65ch; }
 em { font-family: var(--font-italic); font-style: italic; color: var(--red-sacred); }
 
 a {
-  color: var(--gold);
+  color: var(--gold-deep);
   text-decoration: none;
   transition: color 0.25s var(--ease);
 }
 a:hover { color: var(--red-sacred); }
 
-/* ── Ornamental Rule ── */
-.ornament {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin: 1.5rem 0;
-  color: var(--gold);
+/* ── Skip link (first focusable element on every page) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  background: var(--ink);
+  color: var(--parchment) !important;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.4rem;
 }
-.ornament::before,
-.ornament::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--rule), transparent);
+.skip-link:focus { left: 0; }
+
+/* ── QR text fallback under the PayPal / Zelle labels ── */
+.qr-sub {
+  display: block;
+  margin-top: -0.45rem;
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
 }
 
 /* ── Navigation (glass) ── */
@@ -262,6 +291,26 @@ section.scroll-part {
   animation: none;
 }
 
+/* ── Scroll choreography (index & news; hidden state applied by JS) ── */
+.scroll-part--hidden {
+  opacity: 0;
+  transform: translateX(-56px);
+}
+.scroll-part--visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+}
+.scroll-part--leaving {
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  section.scroll-part--hidden,
+  section.scroll-part--visible,
+  section.scroll-part--leaving { opacity: 1 !important; transform: none !important; }
+}
+
 section:last-of-type { border-bottom: none; }
 
 .section-label {
@@ -269,7 +318,7 @@ section:last-of-type { border-bottom: none; }
   font-size: 0.65rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-deep);
   margin-bottom: 1rem;
 }
 
@@ -300,94 +349,6 @@ section:last-of-type { border-bottom: none; }
 
 .cta:active { transform: translateY(0); box-shadow: var(--shadow-sm); }
 
-.cta--ghost {
-  background: transparent;
-  color: var(--gold) !important;
-  border: 1px solid var(--gold);
-  box-shadow: none;
-}
-
-.cta--ghost:hover {
-  background: rgba(184,150,62,0.08);
-  color: var(--gold) !important;
-  box-shadow: var(--shadow-sm);
-}
-
-/* ── Newsletter / Contact Section ── */
-.contact-section {
-  background:
-    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(212,176,106,0.12) 0%, transparent 65%),
-    var(--parchment);
-  border-radius: var(--radius-md);
-  padding: 3.5rem 2.5rem !important;
-  margin-top: 1rem;
-  border: 1px solid var(--rule) !important;
-  box-shadow: var(--shadow-sm);
-  text-align: center;
-}
-
-.contact-section h2 {
-  margin-bottom: 0.3rem;
-}
-
-.contact-section .tagline {
-  font-family: var(--font-italic);
-  font-style: italic;
-  color: var(--ink-muted);
-  font-size: 0.95rem;
-  margin-bottom: 2rem;
-}
-
-.form-name-email {
-  display: flex;
-  gap: 1.5rem;
-  margin-bottom: 1.25rem;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.form-column {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  min-width: 200px;
-  flex: 1;
-  max-width: 280px;
-  text-align: left;
-}
-
-label {
-  font-family: var(--font-display);
-  font-size: 0.65rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-input[type="text"],
-input[type="email"] {
-  background: var(--cream);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-sm);
-  padding: 0.7rem 1rem;
-  font-family: var(--font-body);
-  font-size: 1rem;
-  color: var(--ink);
-  outline: none;
-  box-shadow: inset 0 1px 3px rgba(26,22,16,0.04);
-  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
-}
-
-input[type="text"]:focus,
-input[type="email"]:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(184,150,62,0.18);
-}
-
-input[type="submit"].cta {
-  margin-top: 0.5rem;
-}
-
 /* ── Footer ── */
 footer {
   background:
@@ -412,12 +373,12 @@ footer a {
   font-size: 0.78rem; /* +20% (was 0.65rem) */
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: rgba(245,240,232,0.78);
   padding: 0.4rem 0.2rem;
   transition: color 0.25s var(--ease);
 }
 
-footer a:hover { color: var(--gold); }
+footer a:hover { color: var(--gold-light); }
 
 .footer-copy {
   margin-top: 1.75rem;
@@ -452,7 +413,13 @@ footer a:hover { color: var(--gold); }
     flex-wrap: nowrap;
   }
   /* Swap text labels for minimal line icons */
-  nav > div a { padding: 0.35rem 0.15rem; }
+  nav > div a {
+    padding: 0.35rem 0.15rem;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
   nav > div a .nav-label { display: none; }
   nav > div a .nav-icon {
     display: block;
@@ -475,8 +442,6 @@ footer a:hover { color: var(--gold); }
     left: 10%;
     right: 10%;
   }
-  .form-name-email { flex-direction: column; align-items: center; }
-  .contact-section { padding: 2.5rem 1.25rem !important; }
   header { position: sticky; }
 }
 

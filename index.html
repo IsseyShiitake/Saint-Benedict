@@ -3,9 +3,17 @@
 <head>
   <meta charset="utf-8">
   <title>Home — Saint Benedict Center West</title>
-  <link rel="icon" type="img/png" href="templar_cross.png">
+  <meta name="description" content="Saint Benedict Center West in Arcadia, CA — a community of the Slaves of the Immaculate Heart of Mary devoted to the traditional Catholic Faith, liturgy, and doctrine.">
+  <meta name="theme-color" content="#1a1610">
+  <meta property="og:title" content="Home — Saint Benedict Center West">
+  <meta property="og:description" content="Saint Benedict Center West in Arcadia, CA — a community of the Slaves of the Immaculate Heart of Mary devoted to the traditional Catholic Faith, liturgy, and doctrine.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saint Benedict Center West">
+  <link rel="icon" type="image/png" href="favicon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script>document.documentElement.classList.add('js');</script>
   <style>
     /* ── Hero ── */
     .site-hero {
@@ -105,7 +113,7 @@
       font-size: 0.65rem;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-deep);
       margin-bottom: 0.75rem;
     }
 
@@ -239,66 +247,87 @@
       box-shadow: 0 12px 44px rgba(184,150,62,0.2);
     }
 
-    /* ── Questions Section ── */
-    .questions-section { background: var(--cream); }
-
-    .questions-frame {
-      border: 1px solid var(--rule);
-      border-radius: var(--radius-md);
-      background: var(--parchment);
-      box-shadow: var(--shadow-sm);
-      padding: 3rem 3.5rem;
-      max-width: 820px;
-      margin: 0 auto;
+    /* ── Questions — sticky rail + numbered directory (from V3 Desktop) ── */
+    .questions-grid {
+      --hairline: rgba(184,150,62,0.34);
+      --hairline-soft: rgba(184,150,62,0.18);
+      display: grid;
+      grid-template-columns: minmax(230px, 330px) 1fr;
+      gap: clamp(2.75rem, 5vw, 4.75rem);
+      align-items: start;
     }
 
-    @media (max-width: 680px) {
-      .questions-frame { padding: 2rem 1.5rem; }
+    .questions-rail {
+      position: sticky;
+      top: calc(var(--nav-height) + 2.75rem);
     }
+    .questions-rail h2 { margin-bottom: 0.5rem; }
 
     .questions-list {
       list-style: none;
       counter-reset: q-counter;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
+      border-top: 1px solid var(--hairline);
     }
 
     .questions-list li {
       counter-increment: q-counter;
       position: relative;
-      padding-left: 2.5rem;
+      padding: 1.3rem 0.75rem 1.3rem 3.7rem;
+      border-bottom: 1px solid var(--hairline-soft);
       color: var(--ink-soft);
       font-size: 1rem;
-      line-height: 1.75;
+      line-height: 1.78;
       max-width: none;
-      transition: color 0.25s var(--ease);
+      transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
+    }
+    .questions-list li:hover {
+      color: var(--ink);
+      background: rgba(237,224,196,0.22);
     }
 
-    .questions-list li:hover { color: var(--ink); }
-
     .questions-list li::before {
-      content: counter(q-counter) ".";
+      content: counter(q-counter, decimal-leading-zero);
       position: absolute;
-      left: 0;
-      top: 0.15rem;
-      width: 2rem;
-      text-align: right;
+      left: 0.35rem;
+      top: 1.55rem;
       font-family: var(--font-display);
       font-size: 0.72rem;
-      letter-spacing: 0.1em;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       color: var(--gold);
     }
 
     .question-note {
       display: block;
-      margin-top: 0.5rem;
+      margin-top: 0.6rem;
       font-family: var(--font-italic);
       font-style: italic;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: var(--ink-muted);
       line-height: 1.65;
     }
+
+    @media (max-width: 900px) {
+      .questions-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+      .questions-rail { position: static; }
+    }
+
+    /* Questions toggle — quiet line style (from V3 Desktop); scoped to
+       #questions-toggle so the book-avail toggle keeps its arrow style */
+    #questions-toggle {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 2.1rem 0 0;
+      padding: 0.5rem 0 0.55rem;
+      border-bottom: 1px solid var(--hairline);
+      transition: border-color 0.3s var(--ease);
+    }
+    #questions-toggle:hover { border-bottom-color: var(--gold); }
+    #questions-toggle:hover .see-more-text { color: var(--red-sacred); }
+    #questions-toggle:hover .see-more-arrow { transform: none; filter: none; }
+    #questions-toggle[aria-expanded="true"]:hover .see-more-arrow { transform: rotate(180deg); }
 
     /* ── QR Codes ── */
     .qr-row {
@@ -335,7 +364,7 @@
       font-size: 0.72rem;
       letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-deep);
       text-align: center;
     }
     @media (max-width: 680px) {
@@ -449,39 +478,20 @@
       .book-avail-toggle .see-more-arrow { width: 36px; height: 40px; }
       #book-avail-note:not(.is-open) { display: none; }
     }
-
-    /* ── Scroll choreography (index only; hidden state applied by JS) ── */
-    .scroll-part--hidden {
-      opacity: 0;
-      transform: translateX(-56px);
-    }
-    .scroll-part--visible {
-      opacity: 1;
-      transform: none;
-      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
-    }
-    .scroll-part--leaving {
-      opacity: 0;
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      section.scroll-part--hidden,
-      section.scroll-part--visible,
-      section.scroll-part--leaving { opacity: 1 !important; transform: none !important; }
-    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header>
     <nav>
       <a class="nav-brand" href="index.html">Saint Benedict<br>Center West</a>
       <div>
-        <a href="index.html" aria-current="page"><span class="nav-label">Home</span><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 12 4l7.5 6.5"/><path d="M6.5 9v9.5h11V9"/><path d="M10 18.5v-4.5h4v4.5"/></svg></a>
-        <a href="about-us.html"><span class="nav-label">About Us</span><span class="nav-icon nav-icon--text" aria-hidden="true">SB</span></a>
-        <a href="news.html"><span class="nav-label">USEFUL RESOURCES</span><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 5.5 4.3c-.7 0-1.3.05-1.8.15v13.6c.5-.1 1.1-.15 1.8-.15 2.7 0 4.9.7 6.5 2.2 1.6-1.5 3.8-2.2 6.5-2.2.7 0 1.3.05 1.8.15V4.45c-.5-.1-1.1-.15-1.8-.15-2.7 0-4.9.7-6.5 2.2Z"/><path d="M12 6.5v13.6"/></svg></a>
-        <a href="donations.html"><span class="nav-label">Donations</span><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10.9c-.7-.9-2.1-2.6-2.1-3.8 0-1 .8-1.9 1.8-1.9.8 0 1.3.4 1.6.9.3-.5.9-.9 1.6-.9 1 0 1.8.8 1.8 1.9 0 1.2-1.4 2.9-2.1 3.8l-1.3 1.4Z"/><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.5-2.9L14.5 12"/></svg></a>
-        <a href="contact.html"><span class="nav-label">Write to Us</span><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1"/><path d="m4 7 8 6.4L20 7"/></svg></a>
+        <a href="index.html" aria-current="page" aria-label="Home"><span class="nav-label">Home</span><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 12 4l7.5 6.5"/><path d="M6.5 9v9.5h11V9"/><path d="M10 18.5v-4.5h4v4.5"/></svg></a>
+        <a href="about-us.html" aria-label="About Us"><span class="nav-label">About Us</span><span class="nav-icon nav-icon--text" aria-hidden="true">SB</span></a>
+        <a href="news.html" aria-label="USEFUL RESOURCES"><span class="nav-label">USEFUL RESOURCES</span><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 5.5 4.3c-.7 0-1.3.05-1.8.15v13.6c.5-.1 1.1-.15 1.8-.15 2.7 0 4.9.7 6.5 2.2 1.6-1.5 3.8-2.2 6.5-2.2.7 0 1.3.05 1.8.15V4.45c-.5-.1-1.1-.15-1.8-.15-2.7 0-4.9.7-6.5 2.2Z"/><path d="M12 6.5v13.6"/></svg></a>
+        <a href="donations.html" aria-label="Donations"><span class="nav-label">Donations</span><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10.9c-.7-.9-2.1-2.6-2.1-3.8 0-1 .8-1.9 1.8-1.9.8 0 1.3.4 1.6.9.3-.5.9-.9 1.6-.9 1 0 1.8.8 1.8 1.9 0 1.2-1.4 2.9-2.1 3.8l-1.3 1.4Z"/><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.5-2.9L14.5 12"/></svg></a>
+        <a href="contact.html" aria-label="Write to Us"><span class="nav-label">Write to Us</span><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1"/><path d="m4 7 8 6.4L20 7"/></svg></a>
       </div>
     </nav>
   </header>
@@ -496,17 +506,14 @@
     <a href="contact.html" class="cta">Write to Us</a>
   </div>
 
-  <main>
+  <main id="main-content">
     <section class="slaves-part">
         <!-- Mission -->
-        <div class="slaves-inner">
           <p class="section-label">Our Mission</p>
           <h2>The Slaves of the Immaculate Heart of Mary</h2>
           <p>Founded in 1949 by Fr. Leonard Feeney, SJ, and Catherine Goddard Clarke, OSB Oblate, our community holds that the Catholic Faith is for <em>all</em> — or for none.</p>
           <p>Just because we attend pre-1964 liturgies does not mean we neglect our spiritual studies. Sincerity alone is not enough for salvation. We must believe all that <em>God</em> has revealed, and act accordingly.</p>
           <a href="about-us.html" class="cta" style="margin-top:0.5rem; display:inline-block;">Learn More</a>
-
-        </div><!-- /slaves-inner -->
 
         <div class="feeney-row">
           <blockquote class="quote-block">
@@ -514,9 +521,13 @@
             <cite>— Fr. Leonard Feeney, SJ</cite>
           </blockquote>
 
-          <img src="friar-thomas-aquinas.png"
-               alt="Friar Brother Thomas Aquinas — Todavia en la calle. Todavia sirviendo."
-               class="friar-portrait">
+          <picture>
+            <source srcset="friar-thomas-aquinas.webp" type="image/webp">
+            <img src="friar-thomas-aquinas.png"
+                 alt="Friar Thomas Aquinas — Todavía en la calle. Todavía sirviendo."
+                 class="friar-portrait"
+                 width="831" height="620" loading="lazy" decoding="async">
+          </picture>
         </div><!-- /feeney-row -->
     </section>
 
@@ -545,11 +556,11 @@
           <div class="book-availability">
             <div class="book-avail-inner">
               <p class="book-avail-title"><em>Bread of Life</em> is available from</p>
-              <p class="book-avail-publisher">Manicipia Press</p>
+              <p class="book-avail-publisher">Mancipia Press</p>
               <address class="book-avail-address">
                 Box 1000 · Harvard, MA 01451<br>
                 978-456-8296 ·
-                <a href="https://www.saintbenedict.com" target="_blank" rel="noopener">saintbenedict.com</a>
+                <a href="https://www.saintbenedict.com" target="_blank" rel="noopener noreferrer">saintbenedict.com</a>
               </address>
               <div id="book-avail-note">
                 <p class="book-avail-note">The book has gone through several editions; the page number is not always the same. You have the chapter numbers, and you should go through <em>all</em> of them "with a fine-toothed comb."</p>
@@ -580,54 +591,52 @@
       <h2 style="margin-bottom: 2rem;">Donate</h2>
       <div class="qr-row">
         <div class="qr-item">
-          <img src="donate-qr.png" alt="QR code — Donate to St. Benedict Center West via PayPal">
+          <img src="donate-qr.png" alt="QR code — Donate to St. Benedict Center West via PayPal" width="500" height="603" loading="lazy" decoding="async">
           <span class="qr-label">PayPal</span>
+          <span class="qr-sub">Saint Benedict Center West</span>
         </div>
         <div class="qr-item">
-          <img src="zelle-qr.png" alt="QR code — Zelle: Saint Benedict Center West / st-benedict-center-west">
+          <img src="zelle-qr.png" alt="QR code — Zelle: Saint Benedict Center West / st-benedict-center-west" width="292" height="460" loading="lazy" decoding="async">
           <span class="qr-label">Zelle</span>
+          <span class="qr-sub">st-benedict-center-west</span>
         </div>
       </div>
     </section>
 
     <!-- ── Questions to Consider ── -->
-    <section class="questions-section">
-      <div class="questions-frame">
-        <p class="section-label" style="text-align:center;">For Reflection</p>
-        <h2 style="text-align:center; margin-bottom: 2rem;">Questions to Consider</h2>
-        <ol class="questions-list clamped" id="questions-list">
-          <li>Why did the Church (<em>Everywhere Ekklesia Katholika / Ekklesia Katholes</em>) preserve the Bible for 1,000-plus years, so that all the old texts — except the Dead Sea Scrolls (discovered 1946–65) — came through her auspices?</li>
-          <li>If the Catholic Church is wrong, why do the Dead Sea Scrolls agree with what she accepted rather than with the first-century rabbis or the 16th-century rebels? <span class="question-note">In 90 A.D. the Rabbinical Council of Jamnia (now Tel-Aviv, Israel) rejected 7 Old Testament books, claiming they were not originally written in Hebrew. The Dead Sea Scrolls proved those rabbis wrong. The 16th-century rebels followed the rabbis' lead in order to sidestep the authority of the Catholic Church.</span></li>
-          <li>If Catholicism is wrong, how can we have <em>any</em> New Testament, since all its books were collected and chosen by the Roman Pontiff — cf. Council of Rome, 382 A.D.; Muratorian Fragment?</li>
-          <li>Why did the protest giving its name to Protestantism — the historical nickname of the Bible-only error held by the 16th-century rebels — include these words: <em>"We could not, in good conscience, let anyone decide — for himself — what Church he will attend?"</em></li>
-          <li>Since every old rite — in or out of communion with Rome — takes <em>"This is My Body… Blood"</em> (Matt. 26:26–28) literally, can anyone think Protestants are right to deny this?</li>
-          <li>Where, in the Bible, does it say <em>Saved by Faith Alone?</em> Nowhere. Cf. James 2:26; Philippians 2:12.</li>
-          <li>Where does the Bible call itself the sole rule of Faith? Nowhere.</li>
-          <li>Where does the Bible say which books comprise the Bible? Nowhere.</li>
-          <li>Why does the Bible say nothing about "taking Christ as personal savior," but <em>does</em> speak of Christ as Savior of His Body? Cf. Ephesians 5:23.</li>
-          <li>Christ gave Peter authority (Matt. 16:18–20). Where did Luther, Calvin, and others get <em>their</em> authority?</li>
-          <li>Into how many sects must Protestantism divide before proving itself unable to show how Christians are identified?</li>
-          <li>How can we have God for Our Father, without Mary for Our Mother?</li>
-          <li>Why is the Church so important? Cf. Matt. 18:17.</li>
-          <li>Which came first — Church or Bible? <span class="question-note">The Children of Israel existed before Moses wrote the first 5 Old Testament books. The Catholic Church existed 10 years before Matthew wrote the first line of the New Testament.</span></li>
-        </ol>
+    <section class="band">
+      <div class="band-inner questions-grid">
+        <div class="questions-rail reveal">
+          <p class="section-label">For Reflection</p>
+          <h2>Questions to Consider</h2>
+        </div>
 
-        <button type="button" id="questions-toggle" class="see-more-toggle" aria-expanded="false" aria-controls="questions-list" title="Show the remaining questions">
-          <svg class="see-more-arrow" viewBox="0 0 48 54" width="48" height="54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <linearGradient id="arrow-gold" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#d4b06a"/>
-                <stop offset="0.55" stop-color="#b8963e"/>
-                <stop offset="1" stop-color="#8f722a"/>
-              </linearGradient>
-            </defs>
-            <line x1="24" y1="2" x2="24" y2="34" stroke="url(#arrow-gold)" stroke-width="1.4"/>
-            <rect x="20.6" y="9" width="6.8" height="6.8" transform="rotate(45 24 12.4)" fill="#b8963e"/>
-            <path d="M9 30 L24 45 L39 30" stroke="url(#arrow-gold)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M13 37 L24 48 L35 37" stroke="#d4b06a" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
-          </svg>
-          <span class="see-more-text">See more</span>
-        </button>
+        <div class="reveal" data-reveal-delay="120">
+          <ol class="questions-list clamped" id="questions-list">
+            <li>Why did the Church (<em>Everywhere Ekklesia Katholika / Ekklesia Katholes</em>) preserve the Bible for 1,000-plus years, so that all the old texts — except the Dead Sea Scrolls (discovered 1946–65) — came through her auspices?</li>
+            <li>If the Catholic Church is wrong, why do the Dead Sea Scrolls agree with what she accepted rather than with the first-century rabbis or the 16th-century rebels? <span class="question-note">In 90 A.D. the Rabbinical Council of Jamnia (now Tel-Aviv, Israel) rejected 7 Old Testament books, claiming they were not originally written in Hebrew. The Dead Sea Scrolls proved those rabbis wrong. The 16th-century rebels followed the rabbis' lead in order to sidestep the authority of the Catholic Church.</span></li>
+            <li>If Catholicism is wrong, how can we have <em>any</em> New Testament, since all its books were collected and chosen by the Roman Pontiff — cf. Council of Rome, 382 A.D.; Muratorian Fragment?</li>
+            <li>Why did the protest giving its name to Protestantism — the historical nickname of the Bible-only error held by the 16th-century rebels — include these words: <em>"We could not, in good conscience, let anyone decide — for himself — what Church he will attend?"</em></li>
+            <li>Since every old rite — in or out of communion with Rome — takes <em>"This is My Body… Blood"</em> (Matt. 26:26–28) literally, can anyone think Protestants are right to deny this?</li>
+            <li>Where, in the Bible, does it say <em>Saved by Faith Alone?</em> Nowhere. Cf. James 2:26; Philippians 2:12.</li>
+            <li>Where does the Bible call itself the sole rule of Faith? Nowhere.</li>
+            <li>Where does the Bible say which books comprise the Bible? Nowhere.</li>
+            <li>Why does the Bible say nothing about "taking Christ as personal savior," but <em>does</em> speak of Christ as Savior of His Body? Cf. Ephesians 5:23.</li>
+            <li>Christ gave Peter authority (Matt. 16:18–20). Where did Luther, Calvin, and others get <em>their</em> authority?</li>
+            <li>Into how many sects must Protestantism divide before proving itself unable to show how Christians are identified?</li>
+            <li>How can we have God for Our Father, without Mary for Our Mother?</li>
+            <li>Why is the Church so important? Cf. Matt. 18:17.</li>
+            <li>Which came first — Church or Bible? <span class="question-note">The Children of Israel existed before Moses wrote the first 5 Old Testament books. The Catholic Church existed 10 years before Matthew wrote the first line of the New Testament.</span></li>
+          </ol>
+
+          <button type="button" id="questions-toggle" class="see-more-toggle" aria-expanded="false" aria-controls="questions-list" title="Show the remaining questions">
+            <svg class="see-more-arrow" viewBox="0 0 32 20" width="26" height="16" fill="none" aria-hidden="true">
+              <path d="M4 5 L16 15.5 L28 5" stroke="#b8963e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.5 2 L16 8.6 L23.5 2" stroke="#d4b06a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+            </svg>
+            <span class="see-more-text">See more</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -653,6 +662,8 @@
     if (toggle && qlist) {
       var label = toggle.querySelector('.see-more-text');
       toggle.addEventListener('click', function () {
+        /* ignore clicks while a fade is already in flight (double-click race) */
+        if (qlist.classList.contains('is-fading')) return;
         var expanding = qlist.classList.contains('clamped');
         toggle.setAttribute('aria-expanded', String(expanding));
         var swap = function () {
@@ -672,6 +683,7 @@
     if (availToggle && availNote) {
       var availLabel = availToggle.querySelector('.see-more-text');
       availToggle.addEventListener('click', function () {
+        if (availNote.classList.contains('is-fading')) return;
         var expanding = !availNote.classList.contains('is-open');
         availToggle.setAttribute('aria-expanded', String(expanding));
         var swap = function () {
@@ -714,15 +726,14 @@
     };
 
     var boot = function () {
-      if (!('IntersectionObserver' in window)) {
-        parts.forEach(function (p) { p.classList.remove('scroll-part--hidden'); });
-        return;
-      }
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) reveal(entry.target);
+          if (entry.isIntersecting) {
+            reveal(entry.target);
+            io.unobserve(entry.target);
+          }
         });
-      }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+      }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
       parts.forEach(function (p) { io.observe(p); });
 
       /* Fade out sections that have left the top of the viewport */
@@ -766,5 +777,6 @@
     }
   })();
   </script>
+  <script src="reveal.js" defer></script>
 </body>
 </html>

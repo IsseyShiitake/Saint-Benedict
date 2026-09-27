@@ -3,71 +3,179 @@
 <head>
   <meta charset="utf-8">
   <title>Useful Resources — Saint Benedict Center West</title>
-  <link rel="icon" type="img/png" href="templar_cross.png">
+  <meta name="description" content="Recommended Catholic organizations, publishers, websites, articles, and books, from Saint Benedict Center West.">
+  <meta name="theme-color" content="#1a1610">
+  <meta property="og:title" content="Useful Resources — Saint Benedict Center West">
+  <meta property="og:description" content="Recommended Catholic organizations, publishers, websites, articles, and books, from Saint Benedict Center West.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saint Benedict Center West">
+  <link rel="icon" type="image/png" href="favicon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script>document.documentElement.classList.add('js');</script>
   <style>
-    /* ── Resource Table ── */
+    /* ── Section heads: title left, note right (from V3 Desktop) ── */
+    .table-head {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: clamp(1.75rem, 4vw, 3.5rem);
+      align-items: end;
+    }
+    .table-head p { margin-bottom: 0; }
+    @media (max-width: 760px) {
+      .table-head { grid-template-columns: 1fr; gap: 1.25rem; }
+    }
+
+    /* ── Resource directory table (from V3 Desktop;
+       scoped to the resource table so the articles table is unaffected) ── */
+    #recommended-organizations { --hairline-soft: rgba(184,150,62,0.18); }
+
+    /* Desktop band frame for this section: full-bleed, 1140px inner,
+       tick-marked label and larger heading (V3 Desktop look). The negative
+       margins stretch the section past main's 960px to the viewport edge;
+       html{overflow-x:clip} below keeps that from adding a scrollbar. */
+    html { overflow-x: clip; }
+    #recommended-organizations {
+      --gut: clamp(1.25rem, 4vw, 2.75rem);
+      --page-max-wide: 1140px;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      padding: clamp(4rem, 9vw, 6.75rem) var(--gut);
+      border-bottom: none;
+    }
+    #recommended-organizations .band-inner {
+      max-width: var(--page-max-wide);
+      margin: 0 auto;
+    }
+    #recommended-organizations .section-label {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1.35rem;
+    }
+    #recommended-organizations .section-label::before {
+      content: '';
+      flex: none;
+      width: 2.4rem;
+      height: 1px;
+      background: var(--gold);
+    }
+    #recommended-organizations h2 {
+      font-size: clamp(1.5rem, 3.1vw, 2.25rem);
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+    }
+
+    .table-scroll { margin-top: 2.5rem; }
+    @media (max-width: 900px) {
+      .table-scroll { overflow-x: auto; }
+    }
+
     .resource-table {
       width: 100%;
-      border-collapse: collapse;
-      margin-top: 1.75rem;
-      font-size: 0.93rem;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.94rem;
     }
-    .resource-table thead tr {
-      border-bottom: 2px solid var(--gold);
-    }
+
     .resource-table thead th {
       font-family: var(--font-display);
       font-size: 0.62rem;
-      letter-spacing: 0.22em;
+      font-weight: 600;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--gold);
-      padding: 0.5rem 1rem 0.75rem;
+      color: var(--gold-deep);
+      padding: 0.55rem 1rem 0.8rem;
       text-align: left;
-      font-weight: 400;
+      border-bottom: 1px solid var(--gold);
+      background: var(--cream);
     }
     .resource-table thead th:first-child { padding-left: 0; }
-    .resource-table tbody tr {
-      border-bottom: 1px solid var(--gold-pale);
-      transition: background 0.2s var(--ease);
+
+    /* Sticky header on wide screens (no scroll wrapper in the way there) */
+    @media (min-width: 901px) {
+      .resource-table thead th {
+        position: sticky;
+        top: calc(var(--nav-height) - 1px);
+        z-index: 2;
+      }
     }
-    .resource-table tbody tr:hover { background: rgba(237,224,196,0.35); }
-    .resource-table tbody tr:last-child { border-bottom: none; }
+
+    .resource-table tbody tr { transition: background-color 0.2s var(--ease); }
+    .resource-table tbody tr:hover { background: rgba(237,224,196,0.25); }
+
     .resource-table td {
-      padding: 0.75rem 1rem;
+      padding: 0.8rem 1rem;
       color: var(--ink-soft);
       vertical-align: top;
-      line-height: 1.5;
+      line-height: 1.55;
+      border-bottom: 1px solid var(--hairline-soft);
     }
     .resource-table td:first-child { padding-left: 0; }
+    .resource-table tbody tr:last-child td { border-bottom: none; }
+
+    .resource-table td a { color: var(--gold-deep); font-size: 0.9rem; }
+    .resource-table td a:hover { color: var(--red-sacred); }
+
     .resource-num {
       font-family: var(--font-display);
-      font-size: 0.65rem;
+      font-size: 0.68rem;
+      font-weight: 600;
       letter-spacing: 0.1em;
-      color: var(--gold);
+      color: var(--gold-deep);
       white-space: nowrap;
+      padding-top: 0.95rem !important;
     }
     .resource-name {
       font-family: var(--font-display);
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       letter-spacing: 0.07em;
       color: var(--ink);
     }
-    .resource-table td a {
-      color: var(--gold);
-      font-size: 0.88rem;
-    }
-    .resource-table td a:hover { color: var(--red-sacred); }
     .resource-phone {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--ink-muted);
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
     .resource-address {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--ink-muted);
       font-style: normal;
+    }
+    .resource-mailonly {
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+      font-family: var(--font-italic);
+      font-style: italic;
+    }
+
+    /* ── Resource rows become cards on mobile (from V3 Desktop) ── */
+    @media (max-width: 760px) {
+      .resource-table thead { display: none; }
+
+      .resource-table, .resource-table tbody,
+      .resource-table tr, .resource-table td { display: block; width: 100%; }
+
+      .resource-table tbody tr {
+        position: relative;
+        padding: 1.1rem 0 1.2rem;
+        border-bottom: 1px solid var(--hairline-soft);
+      }
+      .resource-table tbody tr:last-child { border-bottom: none; }
+      .resource-table td { padding: 0.17rem 0; border: none; }
+      .resource-table td.resource-num {
+        position: absolute;
+        top: 1.35rem;
+        right: 0.2rem;
+        padding: 0 !important;
+      }
+      .resource-name { padding-right: 3rem; font-size: 0.95rem; }
+      .resource-phone { white-space: normal; }
     }
 
     /* ── Articles / Books Table ── */
@@ -85,7 +193,7 @@
       font-size: 0.62rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-deep);
       padding: 0.5rem 1rem 0.75rem;
       text-align: left;
       font-weight: 400;
@@ -130,34 +238,14 @@
       font-size: 0.65rem;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    /* ── Scroll choreography between sections (same language as homepage) ── */
-    .scroll-part--hidden {
-      opacity: 0;
-      transform: translateX(-56px);
-    }
-    .scroll-part--visible {
-      opacity: 1;
-      transform: none;
-      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
-    }
-    .scroll-part--leaving {
-      opacity: 0;
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      section.scroll-part--hidden,
-      section.scroll-part--visible,
-      section.scroll-part--leaving { opacity: 1 !important; transform: none !important; }
+      color: var(--gold-deep);
     }
 
     @media (max-width: 700px) {
-      .resource-table, .articles-table { font-size: 0.85rem; }
-      .resource-table thead, .articles-table thead { display: none; }
-      .resource-table td, .articles-table td { display: block; padding: 0.3rem 0; }
-      .resource-table tbody tr, .articles-table tbody tr {
+      .articles-table { font-size: 0.85rem; }
+      .articles-table thead { display: none; }
+      .articles-table td { display: block; padding: 0.3rem 0; }
+      .articles-table tbody tr {
         display: block;
         padding: 0.9rem 0;
         border-bottom: 1px solid var(--gold-pale);
@@ -166,16 +254,17 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header>
     <nav>
       <a class="nav-brand" href="index.html">Saint Benedict<br>Center West</a>
       <div>
-        <a href="index.html"><span class="nav-label">Home</span><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 12 4l7.5 6.5"/><path d="M6.5 9v9.5h11V9"/><path d="M10 18.5v-4.5h4v4.5"/></svg></a>
-        <a href="about-us.html"><span class="nav-label">About Us</span><span class="nav-icon nav-icon--text" aria-hidden="true">SB</span></a>
-        <a href="news.html" aria-current="page"><span class="nav-label">Useful Resources</span><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 5.5 4.3c-.7 0-1.3.05-1.8.15v13.6c.5-.1 1.1-.15 1.8-.15 2.7 0 4.9.7 6.5 2.2 1.6-1.5 3.8-2.2 6.5-2.2.7 0 1.3.05 1.8.15V4.45c-.5-.1-1.1-.15-1.8-.15-2.7 0-4.9.7-6.5 2.2Z"/><path d="M12 6.5v13.6"/></svg></a>
-        <a href="donations.html"><span class="nav-label">Donations</span><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10.9c-.7-.9-2.1-2.6-2.1-3.8 0-1 .8-1.9 1.8-1.9.8 0 1.3.4 1.6.9.3-.5.9-.9 1.6-.9 1 0 1.8.8 1.8 1.9 0 1.2-1.4 2.9-2.1 3.8l-1.3 1.4Z"/><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.5-2.9L14.5 12"/></svg></a>
-        <a href="contact.html"><span class="nav-label">Write to Us</span><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1"/><path d="m4 7 8 6.4L20 7"/></svg></a>
+        <a href="index.html" aria-label="Home"><span class="nav-label">Home</span><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 12 4l7.5 6.5"/><path d="M6.5 9v9.5h11V9"/><path d="M10 18.5v-4.5h4v4.5"/></svg></a>
+        <a href="about-us.html" aria-label="About Us"><span class="nav-label">About Us</span><span class="nav-icon nav-icon--text" aria-hidden="true">SB</span></a>
+        <a href="news.html" aria-current="page" aria-label="USEFUL RESOURCES"><span class="nav-label">USEFUL RESOURCES</span><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 5.5 4.3c-.7 0-1.3.05-1.8.15v13.6c.5-.1 1.1-.15 1.8-.15 2.7 0 4.9.7 6.5 2.2 1.6-1.5 3.8-2.2 6.5-2.2.7 0 1.3.05 1.8.15V4.45c-.5-.1-1.1-.15-1.8-.15-2.7 0-4.9.7-6.5 2.2Z"/><path d="M12 6.5v13.6"/></svg></a>
+        <a href="donations.html" aria-label="Donations"><span class="nav-label">Donations</span><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10.9c-.7-.9-2.1-2.6-2.1-3.8 0-1 .8-1.9 1.8-1.9.8 0 1.3.4 1.6.9.3-.5.9-.9 1.6-.9 1 0 1.8.8 1.8 1.9 0 1.2-1.4 2.9-2.1 3.8l-1.3 1.4Z"/><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.5-2.9L14.5 12"/></svg></a>
+        <a href="contact.html" aria-label="Write to Us"><span class="nav-label">Write to Us</span><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1"/><path d="m4 7 8 6.4L20 7"/></svg></a>
       </div>
     </nav>
   </header>
@@ -186,73 +275,78 @@
     <p class="subtitle">From the Slaves of the Immaculate Heart of Mary</p>
   </div>
 
-  <main>
+  <main id="main-content">
 
     <!-- ── Recommended Organizations, Publishers & Websites ── -->
-    <section id="recommended-organizations">
-      <p class="section-label">For Further Reading</p>
-      <h2>Recommended Organizations, Publishers &amp; Websites</h2>
-      <p>Excellent - but not perfect - resources.</p>
+    <section class="band" id="recommended-organizations">
+      <div class="band-inner">
+        <div class="table-head reveal">
+          <div>
+            <p class="section-label">For Further Reading</p>
+            <h2>Recommended Organizations, Publishers &amp; Websites</h2>
+          </div>
+          <p>Excellent - but not perfect - resources.</p>
+        </div>
 
-      <div style="overflow-x:auto;">
-        <table class="resource-table">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Name</th>
-              <th>Phone</th>
-              <th>Website</th>
-              <th>Address</th>
-            </tr>
-          </thead>
-          <tbody>
+        <div class="table-scroll reveal" data-reveal-delay="100">
+          <table class="resource-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Name</th>
+                <th scope="col">Phone</th>
+                <th scope="col">Website</th>
+                <th scope="col">Address</th>
+              </tr>
+            </thead>
+            <tbody>
             <tr>
               <td class="resource-num">1</td>
               <td class="resource-name">St. Augustine Institute</td>
               <td class="resource-phone">603.239.6485</td>
-              <td><a href="http://www.catholicism.org" target="_blank" rel="noopener">catholicism.org</a></td>
+              <td><a href="https://www.catholicism.org" target="_blank" rel="noopener noreferrer">catholicism.org</a></td>
               <td class="resource-address"></td>
             </tr>
             <tr>
               <td class="resource-num">2</td>
               <td class="resource-name">Loreto Publications</td>
               <td class="resource-phone">603.239.6671</td>
-              <td><a href="http://www.loretopubs.org" target="_blank" rel="noopener">loretopubs.org</a></td>
+              <td><a href="https://www.loretopubs.org" target="_blank" rel="noopener noreferrer">loretopubs.org</a></td>
               <td class="resource-address"></td>
             </tr>
             <tr>
               <td class="resource-num">3</td>
-              <td class="resource-name">Manicipia Press</td>
+              <td class="resource-name">Mancipia Press</td>
               <td class="resource-phone">978.456.8296</td>
-              <td><a href="http://www.saintbenedict.com" target="_blank" rel="noopener">saintbenedict.com</a></td>
+              <td><a href="https://www.saintbenedict.com" target="_blank" rel="noopener noreferrer">saintbenedict.com</a></td>
               <td class="resource-address"></td>
             </tr>
             <tr>
               <td class="resource-num">4</td>
               <td class="resource-name">St. Ann House</td>
               <td class="resource-phone">978.456.8017</td>
-              <td><a href="http://www.sistersofstbenedictcenter.org" target="_blank" rel="noopener">sistersofstbenedictcenter.org</a></td>
+              <td><a href="https://www.sistersofstbenedictcenter.org" target="_blank" rel="noopener noreferrer">sistersofstbenedictcenter.org</a></td>
               <td class="resource-address"></td>
             </tr>
             <tr>
               <td class="resource-num">5</td>
               <td class="resource-name">MICM–Ohio</td>
               <td class="resource-phone">330.856.9837</td>
-              <td><a href="http://www.sihm.org" target="_blank" rel="noopener">sihm.org</a></td>
+              <td><a href="http://www.sihm.org" target="_blank" rel="noopener noreferrer">sihm.org</a></td>
               <td class="resource-address"></td>
             </tr>
             <tr>
               <td class="resource-num">6</td>
               <td class="resource-name">St. Benedict Center West</td>
               <td class="resource-phone">—</td>
-              <td><span style="color:var(--ink-muted); font-size:0.85rem;">Inquire by mail only</span></td>
+                <td><span class="resource-mailonly">Inquire by mail only</span></td>
               <td class="resource-address">P.O. Box 660771<br>Arcadia, CA 91066</td>
             </tr>
             <tr>
               <td class="resource-num">7</td>
               <td class="resource-name">Tumblar House</td>
               <td class="resource-phone">626.766.9426</td>
-              <td><a href="http://www.tumblarhouse.com" target="_blank" rel="noopener">tumblarhouse.com</a></td>
+              <td><a href="https://www.tumblarhouse.com" target="_blank" rel="noopener noreferrer">tumblarhouse.com</a></td>
               <td class="resource-address"></td>
             </tr>
             <tr>
@@ -266,91 +360,91 @@
               <td class="resource-num">9</td>
               <td class="resource-name">Fatima Crusader</td>
               <td class="resource-phone">800.263.8160</td>
-              <td><a href="http://www.fatima.org" target="_blank" rel="noopener">fatima.org</a></td>
+              <td><a href="https://www.fatima.org" target="_blank" rel="noopener noreferrer">fatima.org</a></td>
               <td class="resource-address"></td>
             </tr>
             <tr>
               <td class="resource-num">10</td>
               <td class="resource-name">Church Militant</td>
               <td class="resource-phone">866.758.1207 · 248.545.5716</td>
-              <td><a href="http://www.churchmilitant.com" target="_blank" rel="noopener">churchmilitant.com</a></td>
+              <td><a href="http://www.churchmilitant.com" target="_blank" rel="noopener noreferrer">churchmilitant.com</a></td>
               <td class="resource-address"></td>
             </tr>
             <tr>
               <td class="resource-num">11</td>
               <td class="resource-name">Tradition–Family–Property</td>
               <td class="resource-phone">888.317.5571</td>
-              <td><a href="http://www.tfp.org" target="_blank" rel="noopener">tfp.org</a></td>
+              <td><a href="https://www.tfp.org" target="_blank" rel="noopener noreferrer">tfp.org</a></td>
               <td class="resource-address"></td>
             </tr>
             <tr>
               <td class="resource-num">12</td>
               <td class="resource-name">Catholic Family News</td>
               <td class="resource-phone">—</td>
-              <td><a href="http://www.catholicfamilynews.com" target="_blank" rel="noopener">catholicfamilynews.com</a></td>
+              <td><a href="https://www.catholicfamilynews.com" target="_blank" rel="noopener noreferrer">catholicfamilynews.com</a></td>
               <td class="resource-address">P.O. Box 743<br>Niagara Falls, NY 14302</td>
             </tr>
             <tr>
               <td class="resource-num">13</td>
               <td class="resource-name">Tradition in Action</td>
               <td class="resource-phone">—</td>
-              <td><a href="http://www.traditioninaction.org" target="_blank" rel="noopener">traditioninaction.org</a></td>
+              <td><a href="https://www.traditioninaction.org" target="_blank" rel="noopener noreferrer">traditioninaction.org</a></td>
               <td class="resource-address">P.O. Box 23135<br>Los Angeles, CA 90023</td>
             </tr>
             <tr>
               <td class="resource-num">14</td>
               <td class="resource-name">Heralds of the Gospel</td>
               <td class="resource-phone">—</td>
-              <td><a href="http://www.heraldsusa.org" target="_blank" rel="noopener">heraldsusa.org</a></td>
+              <td><a href="https://www.heraldsusa.org" target="_blank" rel="noopener noreferrer">heraldsusa.org</a></td>
               <td class="resource-address">P.O. Box 42359<br>Houston, TX 77242</td>
             </tr>
             <tr>
               <td class="resource-num">15</td>
               <td class="resource-name">The New American</td>
               <td class="resource-phone">—</td>
-              <td><a href="http://www.thenewamerican.com" target="_blank" rel="noopener">thenewamerican.com</a></td>
+              <td><a href="https://www.thenewamerican.com" target="_blank" rel="noopener noreferrer">thenewamerican.com</a></td>
               <td class="resource-address">P.O. Box 8040<br>Appleton, WI 54912</td>
             </tr>
             <tr>
               <td class="resource-num">—</td>
               <td class="resource-name">Epoch Times</td>
               <td class="resource-phone">—</td>
-              <td><a href="http://www.theepochtimes.com" target="_blank" rel="noopener">theepochtimes.com</a></td>
+              <td><a href="https://www.theepochtimes.com" target="_blank" rel="noopener noreferrer">theepochtimes.com</a></td>
               <td class="resource-address">10962 Main St., Unit 101<br>El Monte, CA 91731</td>
             </tr>
             <tr>
               <td class="resource-num">—</td>
               <td class="resource-name">Vision Times</td>
               <td class="resource-phone">—</td>
-              <td><a href="http://www.visiontimes.com" target="_blank" rel="noopener">visiontimes.com</a></td>
+              <td><a href="https://www.visiontimes.com" target="_blank" rel="noopener noreferrer">visiontimes.com</a></td>
               <td class="resource-address">5603 B Temple City Blvd<br>Temple City, CA 91780</td>
             </tr>
             <tr>
               <td class="resource-num">—</td>
               <td class="resource-name">The European Conservative</td>
               <td class="resource-phone">—</td>
-              <td><a href="http://www.europeanconservative.com" target="_blank" rel="noopener">europeanconservative.com</a></td>
+              <td><a href="https://www.europeanconservative.com" target="_blank" rel="noopener noreferrer">europeanconservative.com</a></td>
               <td class="resource-address">49–53 Somioi Rd<br>Budapest, Hungary</td>
             </tr>
             <tr>
               <td class="resource-num">16A</td>
               <td class="resource-name">New Oxford Review</td>
               <td class="resource-phone">—</td>
-              <td><a href="http://www.newoxfordreview.org" target="_blank" rel="noopener">newoxfordreview.org</a></td>
+              <td><a href="https://www.newoxfordreview.org" target="_blank" rel="noopener noreferrer">newoxfordreview.org</a></td>
               <td class="resource-address">1069 Kains Ave.<br>Berkeley, CA 94706</td>
             </tr>
             <tr>
               <td class="resource-num">16B</td>
               <td class="resource-name">The Wanderer</td>
               <td class="resource-phone">—</td>
-              <td><a href="http://www.thewandererpress.com" target="_blank" rel="noopener">thewandererpress.com</a></td>
+              <td><a href="https://www.thewandererpress.com" target="_blank" rel="noopener noreferrer">thewandererpress.com</a></td>
               <td class="resource-address">201 Ohio St.<br>Saint Paul, MN 55107</td>
             </tr>
             <tr>
               <td class="resource-num">16C</td>
               <td class="resource-name">The Remnant</td>
               <td class="resource-phone">—</td>
-              <td><a href="http://www.remnantnewspaper.com" target="_blank" rel="noopener">remnantnewspaper.com</a></td>
+              <td><a href="https://www.remnantnewspaper.com" target="_blank" rel="noopener noreferrer">remnantnewspaper.com</a></td>
               <td class="resource-address">P.O. Box 1117<br>Forest Lake, MN 55025</td>
             </tr>
             <tr>
@@ -364,53 +458,54 @@
               <td class="resource-num">—</td>
               <td class="resource-name">New Columbia Movement</td>
               <td class="resource-phone">570.815.7288</td>
-              <td><a href="http://www.newcolumbiamovement.org" target="_blank" rel="noopener">newcolumbiamovement.org</a></td>
+              <td><a href="https://www.newcolumbiamovement.org" target="_blank" rel="noopener noreferrer">newcolumbiamovement.org</a></td>
               <td class="resource-address">Michael Journal<br>P.O. Box 86<br>South Deerfield, MA</td>
             </tr>
             <tr>
               <td class="resource-num">—</td>
               <td class="resource-name">Catholic League</td>
               <td class="resource-phone">212.371.3191</td>
-              <td><a href="http://www.catholicleague.org" target="_blank" rel="noopener">catholicleague.org</a></td>
+              <td><a href="https://www.catholicleague.org" target="_blank" rel="noopener noreferrer">catholicleague.org</a></td>
               <td class="resource-address">450 7th Ave., Fl. 34<br>New York, NY 10123</td>
             </tr>
             <tr>
               <td class="resource-num">18</td>
               <td class="resource-name">The Angelus</td>
               <td class="resource-phone">800.966.7337</td>
-              <td><a href="http://www.angeluspress.org" target="_blank" rel="noopener">angeluspress.org</a></td>
+              <td><a href="https://www.angeluspress.org" target="_blank" rel="noopener noreferrer">angeluspress.org</a></td>
               <td class="resource-address">P.O. Box 217<br>St. Marys, KS 66536</td>
             </tr>
             <tr>
               <td class="resource-num">19</td>
               <td class="resource-name">TAN Books</td>
               <td class="resource-phone">—</td>
-              <td><a href="http://www.tanbooks.com" target="_blank" rel="noopener">tanbooks.com</a></td>
+              <td><a href="https://www.tanbooks.com" target="_blank" rel="noopener noreferrer">tanbooks.com</a></td>
               <td class="resource-address">P.O. Box 410487<br>Charlotte, NC 28241</td>
             </tr>
             <tr>
               <td class="resource-num">20</td>
               <td class="resource-name">Le Shade Magazine</td>
               <td class="resource-phone">—</td>
-              <td><a href="http://leshade.org" target="_blank" rel="noopener">leshade.org</a></td>
+              <td><a href="https://leshade.org" target="_blank" rel="noopener noreferrer">leshade.org</a></td>
               <td class="resource-address">1001 Morningside Ct.<br>San Fernando, CA 91340</td>
             </tr>
             <tr>
               <td class="resource-num">21</td>
               <td class="resource-name">LifeSiteNews</td>
               <td class="resource-phone">—</td>
-              <td><a href="http://www.lifesitenews.com" target="_blank" rel="noopener">lifesitenews.com</a></td>
+              <td><a href="https://www.lifesitenews.com" target="_blank" rel="noopener noreferrer">lifesitenews.com</a></td>
               <td class="resource-address"></td>
             </tr>
             <tr>
               <td class="resource-num">22</td>
               <td class="resource-name">Return to Tradition</td>
               <td class="resource-phone">—</td>
-              <td><a href="http://www.returntotradition.org" target="_blank" rel="noopener">returntotradition.org</a></td>
+              <td><a href="http://www.returntotradition.org" target="_blank" rel="noopener noreferrer">returntotradition.org</a></td>
               <td class="resource-address"></td>
             </tr>
           </tbody>
         </table>
+        </div>
       </div>
     </section>
 
@@ -424,9 +519,9 @@
         <table class="articles-table">
           <thead>
             <tr>
-              <th>Title</th>
-              <th>Author / Details</th>
-              <th>Source</th>
+              <th scope="col">Title</th>
+              <th scope="col">Author / Details</th>
+              <th scope="col">Source</th>
             </tr>
           </thead>
           <tbody>
@@ -608,7 +703,10 @@
     var boot = function () {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) reveal(entry.target);
+          if (entry.isIntersecting) {
+            reveal(entry.target);
+            io.unobserve(entry.target);
+          }
         });
       }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
       parts.forEach(function (p) { io.observe(p); });
@@ -653,6 +751,7 @@
     }
   })();
   </script>
+  <script src="reveal.js" defer></script>
 
 </body>
 </html>
